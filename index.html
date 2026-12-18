@@ -1,0 +1,644 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ประกวดชุดอวกาศ</title>
+<meta name="claude:search" content="หน้าโหวตประกวดแต่งกายธีมอวกาศ มีผู้เข้าประกวด 4 คน คือ บีม บาส นุ่น และปอ เลือกการ์ดแล้วกดยืนยันโหวตได้คนละ 1 เสียง ดูอันดับคะแนนสด ดีไซน์มืดสไตล์ห้องควบคุมภารกิจอวกาศ มีดาวและดาวตกเคลื่อนไหวเป็นพื้นหลัง คล้ายหน้าโหวตหรือโพลประกวด">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+  /* Layout concept: mission-control voting station. Starfield behind, chamfered HUD cards, one hero moment (title), live leaderboard below. */
+  :root {
+    --void: #04050d;
+    --panel: #0a0e1f;
+    --panel-2: #0e1430;
+    --line: rgba(150, 190, 255, .2);
+    --text: #eaf0ff;
+    --muted: #93a0c4;
+    --plasma: #5ef2ff;
+    --solar: #ffb23e;
+    --nova: #ff4fa3;
+    --ion: #7dff9b;
+    --f-display: 'Chakra Petch', 'Noto Sans Thai', system-ui, sans-serif;
+    --f-body: 'Noto Sans Thai', 'Chakra Petch', system-ui, sans-serif;
+    --f-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background-color: var(--void);
+    background-image:
+      radial-gradient(60rem 40rem at 85% -5%, rgba(255, 79, 163, .16), transparent 60%),
+      radial-gradient(55rem 40rem at 5% 25%, rgba(94, 242, 255, .12), transparent 60%),
+      radial-gradient(50rem 40rem at 70% 90%, rgba(125, 90, 255, .12), transparent 60%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--f-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .wrap {
+    position: relative; z-index: 1;
+    max-width: 1120px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 28px 150px;
+  }
+  :focus-visible { outline: 2px solid var(--plasma); outline-offset: 3px; }
+
+  /* Hero */
+  .hero { position: relative; padding-block: 40px 28px; overflow: clip; }
+  .orbits { position: absolute; right: -80px; top: -40px; width: min(560px, 90vw); aspect-ratio: 1; opacity: .55; pointer-events: none; }
+  .orbits svg { width: 100%; height: 100%; display: block; }
+  .orbits .r1 { animation: spin 90s linear infinite; transform-origin: 50% 50%; }
+  .orbits .r2 { animation: spin 140s linear infinite reverse; transform-origin: 50% 50%; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .eyebrow {
+    position: relative; margin: 0 0 14px;
+    font-size: .78rem; letter-spacing: .32em; text-transform: uppercase; color: var(--plasma);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .eyebrow::before { content: ""; width: 38px; height: 1px; background: var(--plasma); box-shadow: 0 0 10px var(--plasma); }
+  h1 { position: relative; margin: 0; font-family: var(--f-display); font-weight: 700; line-height: 1.18; text-wrap: balance; }
+  h1 .a { display: block; font-size: clamp(1.35rem, 4.2vw, 2.1rem); letter-spacing: .06em; color: var(--text); font-weight: 600; }
+  h1 .b {
+    display: block; font-size: clamp(3.3rem, 13vw, 7.6rem); letter-spacing: .01em; padding-block: .04em;
+    background: linear-gradient(100deg, #ffffff 5%, var(--plasma) 45%, var(--nova) 95%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 28px rgba(94, 242, 255, .35));
+  }
+  .lede { position: relative; max-width: 46ch; margin: 14px 0 0; color: var(--muted); font-size: 1.05rem; }
+
+  /* HUD strip */
+  .hud { position: relative; display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; margin-top: 26px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px;
+    border: 1px solid var(--line); background: rgba(10, 14, 31, .7); backdrop-filter: blur(8px);
+    font-family: var(--f-mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--solar); box-shadow: 0 0 10px var(--solar); animation: blink 1.4s ease-in-out infinite; }
+  .chip[data-s="live"] .dot { background: var(--ion); box-shadow: 0 0 12px var(--ion); }
+  .chip[data-s="error"] .dot { background: var(--nova); box-shadow: 0 0 12px var(--nova); }
+  @keyframes blink { 50% { opacity: .35; } }
+  .stats { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; }
+  .stat {
+    padding: 8px 18px; border: 1px solid var(--line); background: rgba(10, 14, 31, .7); backdrop-filter: blur(8px);
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    min-width: 0;
+  }
+  .stat dt { font-size: .72rem; letter-spacing: .14em; color: var(--muted); }
+  .stat dd { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: 1.25rem; line-height: 1.3; }
+  .note { position: relative; margin: 12px 0 0; font-size: .9rem; color: var(--solar); max-width: 62ch; }
+
+  /* Section titles */
+  .sec { display: flex; align-items: baseline; gap: 14px; margin: 44px 0 18px; }
+  .sec h2 { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: 1.35rem; letter-spacing: .04em; }
+  .sec span { font-size: .8rem; color: var(--muted); }
+  .sec::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+
+  /* Contestant cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 20px; }
+  .slot { min-width: 0; transition: filter .3s, transform .3s; }
+  .card {
+    --cut: 20px;
+    display: block; width: 100%; padding: 1px; border: 0; margin: 0; cursor: pointer; text-align: left; color: inherit; font: inherit;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--c) 70%, transparent), rgba(150, 190, 255, .14) 45%, rgba(150, 190, 255, .08));
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+    transition: background .3s;
+  }
+  .face {
+    --cut: 20px;
+    display: block; position: relative; padding: 16px 18px 14px;
+    background:
+      radial-gradient(120% 70% at 50% 18%, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%),
+      linear-gradient(180deg, var(--panel-2), var(--panel));
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; min-height: 28px; }
+  .no { font-size: .78rem; letter-spacing: .16em; color: var(--c); }
+  .badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; font-size: .72rem; font-weight: 600; line-height: 1.5;
+    border: 1px solid; background: rgba(4, 5, 13, .6);
+  }
+  .badge svg { width: 12px; height: 12px; flex: none; }
+  .badge.lead { color: var(--solar); border-color: color-mix(in srgb, var(--solar) 60%, transparent); }
+  .badge.mine { color: var(--ion); border-color: color-mix(in srgb, var(--ion) 60%, transparent); }
+  .badge[hidden] { display: none; }
+  .art { display: block; width: min(100%, 210px); margin: 2px auto 0; aspect-ratio: 1; }
+  .art svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 22px color-mix(in srgb, var(--c) 45%, transparent)); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .orbit { animation: spin 38s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .name { display: block; margin-top: 4px; font-family: var(--f-display); font-weight: 700; font-size: 2.6rem; line-height: 1.25; text-align: center; letter-spacing: .02em; }
+  .score { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-top: 2px; }
+  .count { font-size: 1.9rem; font-weight: 700; color: var(--c); line-height: 1.2; }
+  .unit { color: var(--muted); font-size: .85rem; }
+  .pct { margin-left: auto; font-size: .8rem; color: var(--muted); }
+  .track { display: block; height: 6px; margin-top: 10px; background: rgba(150, 190, 255, .12); overflow: hidden; }
+  .fill { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--c), #fff); box-shadow: 0 0 12px var(--c); transition: width .9s cubic-bezier(.2, .8, .2, 1); }
+  .act {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; padding: 10px 12px;
+    border: 1px solid var(--line); font-size: .9rem; font-weight: 500; color: var(--muted);
+    transition: color .25s, border-color .25s, background .25s;
+  }
+  .act svg { width: 16px; height: 16px; flex: none; }
+  @media (hover: hover) {
+    .slot:hover { transform: translateY(-4px); }
+    .slot:hover .art svg { transform: scale(1.06) rotate(-3deg); }
+    .slot:hover .act { color: var(--text); border-color: var(--c); }
+  }
+  .slot.pending { filter: drop-shadow(0 0 20px color-mix(in srgb, var(--c) 60%, transparent)); transform: translateY(-4px); }
+  .slot.pending .card { background: linear-gradient(160deg, var(--c), color-mix(in srgb, var(--c) 40%, #fff)); }
+  .slot.pending .act { color: var(--void); background: var(--c); border-color: var(--c); }
+  .slot.mine:not(.pending) .card { background: linear-gradient(160deg, var(--ion), color-mix(in srgb, var(--ion) 30%, transparent) 60%, rgba(150, 190, 255, .1)); }
+  .slot.mine:not(.pending) .act { color: var(--ion); border-color: color-mix(in srgb, var(--ion) 55%, transparent); }
+  body.admin .slot.lead:not(.pending) { filter: drop-shadow(0 0 18px rgba(255, 178, 62, .35)); }
+  body:not(.admin) .priv { display: none !important; }
+  .card[aria-disabled="true"] { cursor: default; }
+
+  /* Leaderboard */
+  .board { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .row {
+    display: grid; grid-template-columns: 2.4rem minmax(3.5rem, 7rem) 1fr 3.4rem; align-items: center; gap: 12px;
+    padding: 10px 16px; border: 1px solid var(--line); background: rgba(10, 14, 31, .72); backdrop-filter: blur(8px);
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+    transition: border-color .3s;
+  }
+  .row .rk { font-size: 1.15rem; font-weight: 700; color: var(--muted); }
+  .row .rn { font-family: var(--f-display); font-weight: 600; font-size: 1.25rem; min-width: 0; overflow-wrap: anywhere; }
+  .rbar { height: 10px; background: rgba(150, 190, 255, .1); overflow: hidden; min-width: 0; }
+  .rfill { display: block; height: 100%; width: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, transparent), var(--c)); box-shadow: 0 0 10px var(--c); transition: width .9s cubic-bezier(.2, .8, .2, 1); }
+  .row .rv { text-align: right; font-weight: 700; font-size: 1.1rem; color: var(--c); }
+  .row.first { border-color: color-mix(in srgb, var(--solar) 55%, transparent); }
+  .row.first .rk { color: var(--solar); }
+
+  .foot { margin-top: 40px; font-size: .85rem; color: var(--muted); display: flex; align-items: center; gap: 12px; }
+  .foot::before { content: ""; flex: none; width: 38px; height: 1px; background: var(--muted); opacity: .6; }
+  .adm { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .adm-btn {
+    font-size: .75rem; letter-spacing: .12em; color: var(--muted); background: transparent; cursor: pointer;
+    border: 1px dashed var(--line); padding: 6px 14px;
+  }
+  .adm-btn:hover { color: var(--text); border-color: var(--plasma); }
+  .adm-form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .adm-form[hidden] { display: none; }
+  .adm-form input {
+    font: inherit; font-family: var(--f-mono); letter-spacing: .3em; width: 11rem; max-width: 100%; padding: 10px 14px;
+    color: var(--text); background: rgba(10, 14, 31, .8); border: 1px solid var(--line);
+  }
+  .adm-form .btn { padding: 10px 22px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Dock + toast */
+  .dock {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center; pointer-events: none;
+    padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  }
+  .dock[hidden] { display: none; }
+  .dock-in {
+    pointer-events: auto; width: min(720px, 100%); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 18px;
+    background: rgba(8, 11, 26, .88); backdrop-filter: blur(14px); border: 1px solid color-mix(in srgb, var(--c, var(--plasma)) 60%, transparent);
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+    animation: rise .35s cubic-bezier(.2, .8, .2, 1);
+  }
+  @keyframes rise { from { transform: translateY(24px); opacity: 0; } }
+  .dock-msg { flex: 1 1 200px; min-width: 0; font-size: 1.02rem; }
+  .dock-msg b { font-family: var(--f-display); font-size: 1.35rem; color: var(--c, var(--plasma)); }
+  .btn {
+    font: inherit; font-family: var(--f-display); font-weight: 700; letter-spacing: .06em; cursor: pointer; border: 0; padding: 12px 26px;
+    color: var(--void); background: var(--c, var(--plasma)); box-shadow: 0 0 22px color-mix(in srgb, var(--c, var(--plasma)) 55%, transparent);
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    transition: transform .2s, filter .2s;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.12); }
+  .btn:disabled { opacity: .5; cursor: progress; }
+  .btn.ghost { background: transparent; color: var(--muted); box-shadow: none; border: 1px solid var(--line); clip-path: none; padding: 11px 18px; font-weight: 500; }
+  .toast {
+    position: fixed; left: 50%; z-index: 30; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); max-width: calc(100% - 32px);
+    transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s;
+    padding: 12px 22px; background: rgba(8, 11, 26, .94); border: 1px solid var(--ion); color: var(--text); text-align: center;
+    box-shadow: 0 0 28px rgba(125, 255, 155, .25);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.warn { border-color: var(--nova); box-shadow: 0 0 28px rgba(255, 79, 163, .25); }
+  body.docked .toast { bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
+
+  @media (max-width: 560px) {
+    .row { grid-template-columns: 1.8rem minmax(3rem, 5rem) 1fr 2.6rem; gap: 8px; padding-inline: 12px; }
+    .name { font-size: 2.3rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="orbits" aria-hidden="true">
+      <svg viewBox="0 0 400 400" fill="none">
+        <g class="r1" stroke="#5ef2ff" stroke-opacity=".5">
+          <ellipse cx="200" cy="200" rx="190" ry="70" transform="rotate(-24 200 200)" stroke-dasharray="3 9"/>
+          <circle cx="352" cy="132" r="5" fill="#5ef2ff" stroke="none"/>
+        </g>
+        <g class="r2" stroke="#ff4fa3" stroke-opacity=".45">
+          <ellipse cx="200" cy="200" rx="150" ry="150" stroke-dasharray="1 7"/>
+          <circle cx="50" cy="200" r="4" fill="#ff4fa3" stroke="none"/>
+        </g>
+        <g stroke="#eaf0ff" stroke-opacity=".18"><circle cx="200" cy="200" r="100"/><circle cx="200" cy="200" r="60"/></g>
+      </svg>
+    </div>
+    <p class="eyebrow mono">Cosmic Costume Contest · Voting Station</p>
+    <h1><span class="a">ประกวดแต่งกาย</span><span class="b">ธีมอวกาศ</span></h1>
+    <p class="lede">เลือกนักบินอวกาศที่ปังที่สุด 1 คน โหวตได้คนละ 1 เสียง เปลี่ยนใจแล้วโหวตใหม่ได้ ผลคะแนนซ่อนไว้และประกาศโดยผู้ดูแลเท่านั้น</p>
+    <div class="hud">
+      <div class="chip" id="chip" data-s="connecting"><i class="dot"></i><span id="chipText">กำลังเชื่อมต่อสถานี…</span></div>
+      <dl class="stats">
+        <div class="stat"><dt>สถานะของคุณ</dt><dd id="mystat">ยังไม่ได้โหวต</dd></div>
+        <div class="stat priv"><dt>คะแนนรวม</dt><dd class="mono" id="total">0</dd></div>
+        <div class="stat priv"><dt>ผู้นำตอนนี้</dt><dd id="leader">รอคะแนนแรก</dd></div>
+      </dl>
+    </div>
+    <p class="note" id="note" hidden></p>
+  </header>
+
+  <main>
+    <div class="sec"><h2>ผู้เข้าประกวด</h2><span>แตะการ์ดเพื่อเลือก</span></div>
+    <div class="grid" id="grid" role="radiogroup" aria-label="รายชื่อผู้เข้าประกวด"></div>
+
+    <div class="sec priv"><h2>อันดับสด</h2><span>มองเห็นเฉพาะผู้ดูแล</span></div>
+    <ol class="board priv" id="board"></ol>
+  </main>
+
+  <p class="foot">ระบบนับ 1 บัญชีต่อ 1 เสียง ผูกกับบัญชีที่เปิดหน้านี้</p>
+  <div class="adm">
+    <button class="adm-btn mono" id="admBtn" type="button" aria-expanded="false">ผู้ดูแล</button>
+    <form class="adm-form" id="admForm" hidden autocomplete="off">
+      <label class="sr" for="admCode">รหัสผู้ดูแล</label>
+      <input id="admCode" type="password" inputmode="numeric" autocomplete="off" placeholder="รหัสผู้ดูแล">
+      <button class="btn" type="submit">ปลดล็อก</button>
+    </form>
+  </div>
+</div>
+
+<div class="dock" id="dock" hidden>
+  <div class="dock-in" id="dockIn">
+    <div class="dock-msg" id="dockMsg"></div>
+    <button class="btn ghost" id="cancel" type="button">ยกเลิก</button>
+    <button class="btn" id="confirm" type="button">ยืนยันโหวต</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const C = [
+    { id: 'beam', name: 'บีม', no: 1, color: '#5ef2ff', p: { c1: '#c9fbff', c2: '#2bb8d9', c3: '#0a2a55', ring: true, tilt: -18, bands: 3, craters: 0, moons: 1 } },
+    { id: 'bas',  name: 'บาส', no: 2, color: '#ffb23e', p: { c1: '#ffe6b0', c2: '#ff9a2e', c3: '#6b2410', ring: false, tilt: 0, bands: 5, craters: 0, moons: 2 } },
+    { id: 'noon', name: 'นุ่น', no: 3, color: '#ff4fa3', p: { c1: '#ffc9e8', c2: '#ff4fa3', c3: '#4a0f55', ring: true, tilt: 24, bands: 2, craters: 2, moons: 0 } },
+    { id: 'por',  name: 'ปอ',  no: 4, color: '#7dff9b', p: { c1: '#dcffd4', c2: '#4fdc78', c3: '#0b3d3a', ring: false, tilt: 0, bands: 0, craters: 3, moons: 2 } }
+  ];
+  const $ = (s, r = document) => r.querySelector(s);
+  const fmt = n => n.toLocaleString('th-TH');
+  const byId = Object.fromEntries(C.map(c => [c.id, c]));
+
+  const state = { mode: 'connecting', votes: {}, myId: null, my: null, pending: null, canVote: true, busy: false, admin: false, canAdmin: false };
+  try { state.admin = sessionStorage.getItem('adm') === '1'; } catch (e) {}
+  // SHA-256 of the admin code. Results are really hidden by the database rules (only editors read every vote); this gate only reveals them on screen.
+  const ADMIN_HASH = '308180d51f78eb8adb386273af1eb2af72a1fa17d7e80696a690c554c0212645';
+  let db = null;
+
+  /* ---------- planets ---------- */
+  function planetSVG(c, i) {
+    const p = c.p, id = 'pl' + i;
+    const bands = Array.from({ length: p.bands }, (_, k) => {
+      const y = 62 + k * (76 / (p.bands + 1)) + k * 2, h = 5 + ((k * 7) % 6);
+      return `<rect x="40" y="${y.toFixed(1)}" width="120" height="${h}" fill="${k % 2 ? p.c3 : '#fff'}" opacity="${k % 2 ? .3 : .2}"/>`;
+    }).join('');
+    const craters = [[84, 86, 7], [119, 112, 9], [100, 130, 5]].slice(0, p.craters)
+      .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${p.c3}" opacity=".38"/><circle cx="${x - 1}" cy="${y - 1}" r="${r - 2}" fill="none" stroke="#fff" stroke-opacity=".18"/>`).join('');
+    const moons = [[160, 58, 9], [42, 150, 6]].slice(0, p.moons)
+      .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id}m)"/>`).join('');
+    const ringBack = p.ring ? `<g transform="rotate(${p.tilt} 100 100)" fill="none">
+        <ellipse cx="100" cy="100" rx="92" ry="22" stroke="${p.c1}" stroke-opacity=".7" stroke-width="5"/>
+        <ellipse cx="100" cy="100" rx="80" ry="19" stroke="${p.c2}" stroke-opacity=".6" stroke-width="2"/></g>` : '';
+    const ringFront = p.ring ? `<g transform="rotate(${p.tilt} 100 100)" fill="none">
+        <path d="M8 100A92 22 0 0 0 192 100" stroke="${p.c1}" stroke-width="5"/>
+        <path d="M20 100A80 19 0 0 0 180 100" stroke="${p.c2}" stroke-width="2"/></g>` : '';
+    return `<svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs>
+        <radialGradient id="${id}g" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="${p.c1}"/><stop offset=".5" stop-color="${p.c2}"/><stop offset="1" stop-color="${p.c3}"/></radialGradient>
+        <radialGradient id="${id}s" cx="32%" cy="28%" r="85%"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#02030a" stop-opacity=".75"/></radialGradient>
+        <radialGradient id="${id}a" cx="50%" cy="50%" r="50%"><stop offset=".6" stop-color="${p.c2}" stop-opacity=".4"/><stop offset="1" stop-color="${p.c2}" stop-opacity="0"/></radialGradient>
+        <radialGradient id="${id}m" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f1f4ff"/><stop offset="1" stop-color="#5b6385"/></radialGradient>
+        <clipPath id="${id}c"><circle cx="100" cy="100" r="50"/></clipPath>
+      </defs>
+      <g class="orbit"><circle cx="100" cy="100" r="96" fill="none" stroke="${c.color}" stroke-opacity=".28" stroke-dasharray="2 6"/><circle cx="196" cy="100" r="3.5" fill="${c.color}"/></g>
+      <circle cx="100" cy="100" r="68" fill="url(#${id}a)"/>
+      ${ringBack}
+      <circle cx="100" cy="100" r="50" fill="url(#${id}g)"/>
+      <g clip-path="url(#${id}c)">${bands}${craters}</g>
+      <circle cx="100" cy="100" r="50" fill="url(#${id}s)"/>
+      ${ringFront}
+      ${moons}
+    </svg>`;
+  }
+
+  /* ---------- build ---------- */
+  const check = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+  const crown = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 12.5l-.8-8 3.7 3.2L8 2.5l3.6 5.2 3.7-3.2-.8 8z"/></svg>';
+  const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4"/></svg>';
+
+  $('#grid').innerHTML = C.map((c, i) => `
+    <div class="slot" style="--c:${c.color}" data-id="${c.id}">
+      <button class="card" type="button" role="radio" aria-checked="false" data-id="${c.id}">
+        <span class="face">
+          <span class="top">
+            <span class="no mono">№ ${String(c.no).padStart(2, '0')}</span>
+            <span class="badges">
+              <span class="badge lead priv" hidden>${crown}นำอยู่</span>
+              <span class="badge mine" hidden>${check}โหวตของคุณ</span>
+            </span>
+          </span>
+          <span class="art">${planetSVG(c, i)}</span>
+          <span class="name">${c.name}</span>
+          <span class="score priv"><span class="count mono">0</span><span class="unit">คะแนน</span><span class="pct mono">0%</span></span>
+          <span class="track priv"><span class="fill"></span></span>
+          <span class="act"><span class="act-t">แตะเพื่อเลือก</span>${arrow}</span>
+        </span>
+      </button>
+    </div>`).join('');
+
+  $('#board').innerHTML = C.map(c => `
+    <li class="row" style="--c:${c.color}" data-id="${c.id}">
+      <span class="rk mono">1</span><span class="rn">${c.name}</span>
+      <span class="rbar"><span class="rfill"></span></span><span class="rv mono">0</span>
+    </li>`).join('');
+
+  const slots = Object.fromEntries(C.map(c => [c.id, $(`.slot[data-id="${c.id}"]`)]));
+  const rows = Object.fromEntries(C.map(c => [c.id, $(`.row[data-id="${c.id}"]`)]));
+
+  /* ---------- render ---------- */
+  function tally() {
+    const t = Object.fromEntries(C.map(c => [c.id, 0]));
+    for (const k in state.votes) { const v = state.votes[k]; if (Object.hasOwn(t, v)) t[v]++; }
+    return t;
+  }
+  const CHIP = {
+    connecting: 'กำลังเชื่อมต่อสถานี…',
+    slow: 'เชื่อมต่อช้า รอสักครู่…',
+    live: 'ONLINE · พร้อมโหวต',
+    local: 'โหมดทดลอง · คะแนนไม่ถูกแชร์',
+    readonly: 'ดูผลได้อย่างเดียว',
+    error: 'การเชื่อมต่อขัดข้อง'
+  };
+  const NOTE = {
+    local: 'เปิดผ่านตัวอย่างหรือยังไม่ได้ล็อกอิน ลองโหวตได้ แต่คะแนนจะไม่ถูกบันทึกร่วมกับคนอื่น',
+    readonly: 'บัญชีนี้ยังไม่มีสิทธิ์โหวต ให้เจ้าของหน้านี้แชร์สิทธิ์ระดับผู้ร่วมใช้งาน (Contributor) ให้ก่อน',
+    error: 'เชื่อมต่อฐานคะแนนไม่ได้ในตอนนี้ ลองโหลดหน้านี้ใหม่อีกครั้ง'
+  };
+
+  function update() {
+    const t = tally();
+    const total = Object.values(t).reduce((a, b) => a + b, 0);
+    const max = Math.max(...Object.values(t));
+    const leaders = max > 0 ? C.filter(c => t[c.id] === max) : [];
+    const distinct = [...new Set(Object.values(t))].sort((a, b) => b - a);
+    const canVote = state.canVote && state.mode !== 'error';
+
+    $('#total').textContent = fmt(total);
+    $('#leader').textContent = !leaders.length ? 'รอคะแนนแรก' : leaders.length === 1 ? leaders[0].name : 'คะแนนเสมอกัน';
+    const adminOn = state.admin && (state.canAdmin || state.mode === 'local');
+    document.body.classList.toggle('admin', adminOn);
+    $('#admBtn').textContent = adminOn ? 'ซ่อนผลคะแนน' : 'ผู้ดูแล';
+    $('#mystat').textContent = state.my && byId[state.my] ? 'โหวตให้ ' + byId[state.my].name + ' แล้ว' : 'ยังไม่ได้โหวต';
+    $('#chip').dataset.s = state.mode;
+    $('#chipText').textContent = CHIP[state.mode];
+    const note = $('#note');
+    note.hidden = !NOTE[state.mode];
+    note.textContent = NOTE[state.mode] || '';
+
+    for (const c of C) {
+      const n = t[c.id], pct = total ? Math.round(n / total * 100) : 0;
+      const s = slots[c.id], card = $('.card', s);
+      const isLead = leaders.some(l => l.id === c.id), isMine = state.my === c.id, isPend = state.pending === c.id;
+      s.classList.toggle('lead', isLead);
+      s.classList.toggle('mine', isMine);
+      s.classList.toggle('pending', isPend);
+      $('.count', s).textContent = fmt(n);
+      $('.pct', s).textContent = pct + '%';
+      $('.fill', s).style.width = pct + '%';
+      $('.badge.lead', s).hidden = !isLead;
+      $('.badge.mine', s).hidden = !isMine;
+      card.setAttribute('aria-checked', String(isPend || (isMine && !state.pending)));
+      card.setAttribute('aria-disabled', String(!canVote));
+      $('.act-t', s).textContent = !canVote ? 'ดูผลเท่านั้น' : isPend ? 'เลือกอยู่ · กดยืนยันด้านล่าง' : isMine ? 'โหวตแล้ว' : 'แตะเพื่อเลือก';
+
+      const r = rows[c.id], rank = distinct.indexOf(n) + 1;
+      $('.rk', r).textContent = rank;
+      $('.rv', r).textContent = fmt(n);
+      $('.rfill', r).style.width = (max ? n / max * 100 : 0) + '%';
+      r.classList.toggle('first', max > 0 && n === max);
+    }
+    // stable ordering: count desc, then contestant number
+    [...C].sort((a, b) => t[b.id] - t[a.id] || a.no - b.no).forEach((c, k) => { rows[c.id].style.order = String(k); });
+
+    const dock = $('#dock'), pc = state.pending ? byId[state.pending] : null;
+    dock.hidden = !pc;
+    document.body.classList.toggle('docked', !!pc);
+    if (pc) {
+      $('#dockIn').style.setProperty('--c', pc.color);
+      $('#dockMsg').innerHTML = '';
+      const lead = document.createElement('span');
+      lead.textContent = state.my ? 'เปลี่ยนโหวตเป็น ' : 'คุณเลือก ';
+      const b = document.createElement('b');
+      b.textContent = pc.name;
+      $('#dockMsg').append(lead, b);
+      $('#confirm').disabled = state.busy;
+      $('#confirm').textContent = state.busy ? 'กำลังบันทึก…' : 'ยืนยันโหวต';
+    }
+  }
+
+  /* ---------- toast ---------- */
+  let toastTimer;
+  function toast(msg, warn) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.toggle('warn', !!warn);
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+  }
+
+  /* ---------- voting ---------- */
+  $('#grid').addEventListener('click', e => {
+    const card = e.target.closest('.card');
+    if (!card) return;
+    const id = card.dataset.id;
+    if (!state.canVote || state.mode === 'error') { toast('บัญชีนี้ดูผลได้อย่างเดียว', true); return; }
+    if (state.mode === 'connecting' || state.mode === 'slow') { toast('กำลังเชื่อมต่อสถานี รอสักครู่'); return; }
+    if (state.my === id && !state.pending) { toast('คุณโหวตให้ ' + byId[id].name + ' ไปแล้ว'); return; }
+    state.pending = state.pending === id ? null : id;
+    update();
+  });
+  $('#cancel').addEventListener('click', () => { state.pending = null; update(); });
+  $('#confirm').addEventListener('click', async () => {
+    const choice = state.pending;
+    if (!choice || state.busy) return;
+    const card = $('.card', slots[choice]);
+    const r = card.getBoundingClientRect();
+    state.busy = true; update();
+    try {
+      if (state.mode === 'live') await db.doc('votes/' + state.myId).set({ choice, at: Date.now() });
+      state.votes[state.myId || 'local'] = choice;
+      state.my = choice; state.pending = null;
+      toast('บันทึกโหวตให้ ' + byId[choice].name + ' แล้ว');
+      burst(r.left + r.width / 2, r.top + r.height / 2, byId[choice].color);
+    } catch (err) {
+      const denied = err && (err.code === 'invalid_argument' || err.code === 'not_granted' || err.code === 'revoked');
+      if (denied) { state.canVote = false; state.pending = null; state.mode = 'readonly'; }
+      toast(denied ? 'บัญชีนี้ยังไม่มีสิทธิ์โหวต' : 'บันทึกไม่สำเร็จ ลองกดยืนยันอีกครั้ง', true);
+    } finally { state.busy = false; update(); }
+  });
+
+  /* ---------- admin ---------- */
+  async function sha256(s) {
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  }
+  $('#admBtn').addEventListener('click', () => {
+    if (document.body.classList.contains('admin')) {
+      state.admin = false;
+      try { sessionStorage.removeItem('adm'); } catch (e) {}
+      update(); toast('ซ่อนผลคะแนนแล้ว');
+      return;
+    }
+    const f = $('#admForm');
+    f.hidden = !f.hidden;
+    $('#admBtn').setAttribute('aria-expanded', String(!f.hidden));
+    if (!f.hidden) $('#admCode').focus();
+  });
+  $('#admForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const code = $('#admCode').value.trim();
+    $('#admCode').value = '';
+    let ok = false;
+    try { ok = (await sha256(code)) === ADMIN_HASH; } catch (err) {}
+    if (!ok) { toast('รหัสไม่ถูกต้อง', true); return; }
+    if (state.mode === 'connecting' || state.mode === 'slow') { toast('กำลังเชื่อมต่อสถานี ลองอีกครั้งในอีกสักครู่'); return; }
+    if (state.mode !== 'local' && !state.canAdmin) {
+      toast('รหัสถูกต้อง แต่บัญชีนี้ไม่ใช่ผู้แก้ไข (Editor) ของหน้านี้ จึงอ่านคะแนนไม่ได้', true);
+      return;
+    }
+    state.admin = true;
+    try { sessionStorage.setItem('adm', '1'); } catch (err) {}
+    $('#admForm').hidden = true;
+    $('#admBtn').setAttribute('aria-expanded', 'false');
+    update(); toast('เปิดผลคะแนนแล้ว');
+  });
+
+  /* ---------- connect ---------- */
+  async function connect() {
+    const slow = setTimeout(() => { if (state.mode === 'connecting') { state.mode = 'slow'; update(); } }, 10000);
+    try {
+      if (!window.claude || !window.claude.use) { state.mode = 'local'; return; }
+      const [d, u] = await Promise.all([claude.use('db'), claude.use('user')]);
+      const id = u ? await u.id() : null;
+      if (!d || !id) { state.mode = 'local'; return; }
+      db = d; state.myId = id;
+      state.canAdmin = !!(await u.canEdit());
+      if (u && (await u.can('data.write')) === false) { state.canVote = false; }
+      let first = true;
+      d.collection('votes').onSnapshot(snap => {
+        const v = {};
+        snap.docs.forEach(doc => { const ch = (doc.data() || {}).choice; if (typeof ch === 'string') v[doc.id] = ch; });
+        state.votes = v;
+        state.my = Object.hasOwn(byId, v[id]) ? v[id] : null;
+        if (!snap.metadata.fromCache || first) {
+          first = false;
+          state.mode = state.canVote ? 'live' : 'readonly';
+        }
+        update();
+      }, () => { state.mode = 'error'; update(); });
+      state.mode = state.canVote ? 'live' : 'readonly';
+    } catch (e) {
+      state.mode = 'local';
+    } finally { clearTimeout(slow); update(); }
+  }
+
+  /* ---------- starfield ---------- */
+  const cv = $('#sky'), cx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, DPR = 1, stars = [], shots = [], sparks = [], nextShot = 0;
+  const TINTS = ['#ffffff', '#ffffff', '#cfe9ff', '#9fe9ff', '#ffd9a0', '#ffb3dc'];
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const n = Math.min(260, Math.round(W * H / 6500));
+    stars = Array.from({ length: n }, () => {
+      const l = Math.random();
+      return { x: Math.random() * W, y: Math.random() * H, r: .4 + l * 1.3, l, tw: Math.random() * 6.28, sp: .6 + Math.random() * 1.6, c: TINTS[(Math.random() * TINTS.length) | 0] };
+    });
+    if (reduce) draw(0);
+  }
+  function burst(x, y, color) {
+    if (reduce) return;
+    for (let i = 0; i < 46; i++) {
+      const a = Math.random() * 6.28, s = 1.5 + Math.random() * 5;
+      sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1.2, life: 1, c: Math.random() < .7 ? color : '#ffffff' });
+    }
+  }
+  let last = 0;
+  function draw(t) {
+    const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
+    cx.clearRect(0, 0, W, H);
+    const sy = scrollY;
+    for (const s of stars) {
+      const y = (((s.y - sy * (.05 + s.l * .22) - t * .004 * s.l) % H) + H) % H;
+      const a = .35 + .65 * (.5 + .5 * Math.sin(s.tw + t * .001 * s.sp));
+      cx.globalAlpha = reduce ? .7 : a * (.5 + s.l * .5);
+      cx.fillStyle = s.c;
+      cx.beginPath(); cx.arc(s.x, y, s.r, 0, 6.283); cx.fill();
+    }
+    cx.globalAlpha = 1;
+    if (!reduce) {
+      if (t > nextShot) {
+        shots.push({ x: Math.random() * W * .9 + W * .1, y: -20, vx: -(5 + Math.random() * 4), vy: 3 + Math.random() * 2.5, life: 1 });
+        nextShot = t + 2500 + Math.random() * 4500;
+      }
+      for (let i = shots.length - 1; i >= 0; i--) {
+        const s = shots[i];
+        s.x += s.vx * dt * 60; s.y += s.vy * dt * 60; s.life -= dt * .55;
+        const g = cx.createLinearGradient(s.x, s.y, s.x - s.vx * 12, s.y - s.vy * 12);
+        g.addColorStop(0, 'rgba(255,255,255,' + Math.max(0, s.life) + ')'); g.addColorStop(1, 'rgba(94,242,255,0)');
+        cx.strokeStyle = g; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(s.x, s.y); cx.lineTo(s.x - s.vx * 12, s.y - s.vy * 12); cx.stroke();
+        if (s.life <= 0 || s.y > H + 40 || s.x < -60) shots.splice(i, 1);
+      }
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
+        p.x += p.vx * dt * 60; p.y += p.vy * dt * 60; p.vy += .12 * dt * 60; p.vx *= .985; p.life -= dt * .9;
+        if (p.life <= 0) { sparks.splice(i, 1); continue; }
+        cx.globalAlpha = p.life; cx.fillStyle = p.c;
+        cx.beginPath(); cx.arc(p.x, p.y, 2.2 * p.life + .5, 0, 6.283); cx.fill();
+      }
+      cx.globalAlpha = 1;
+    }
+  }
+  function loop(t) { draw(t); if (!document.hidden) requestAnimationFrame(loop); }
+  addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !reduce) requestAnimationFrame(loop); });
+  resize();
+  if (!reduce) requestAnimationFrame(loop);
+
+  update();
+  connect();
+})();
+</script>
+
+</body></html>
