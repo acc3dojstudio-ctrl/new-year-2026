@@ -8,12 +8,12 @@
 <style>
   /* Layout concept: mission-control voting station. Starfield behind, chamfered HUD cards, one hero moment (title), live leaderboard below. */
   :root {
-    --void: #04050d;
-    --panel: #0a0e1f;
-    --panel-2: #0e1430;
-    --line: rgba(150, 190, 255, .2);
-    --text: #eaf0ff;
-    --muted: #93a0c4;
+    --void: #0b0f26;
+    --panel: #141b3b;
+    --panel-2: #1d2656;
+    --line: rgba(160, 200, 255, .3);
+    --text: #f3f6ff;
+    --muted: #adb9dc;
     --plasma: #5ef2ff;
     --solar: #ffb23e;
     --nova: #ff4fa3;
@@ -28,9 +28,9 @@
     margin: 0;
     background-color: var(--void);
     background-image:
-      radial-gradient(60rem 40rem at 85% -5%, rgba(255, 79, 163, .16), transparent 60%),
-      radial-gradient(55rem 40rem at 5% 25%, rgba(94, 242, 255, .12), transparent 60%),
-      radial-gradient(50rem 40rem at 70% 90%, rgba(125, 90, 255, .12), transparent 60%);
+      radial-gradient(60rem 40rem at 85% -5%, rgba(255, 79, 163, .28), transparent 62%),
+      radial-gradient(55rem 40rem at 5% 25%, rgba(94, 242, 255, .22), transparent 62%),
+      radial-gradient(50rem 40rem at 70% 90%, rgba(125, 90, 255, .26), transparent 62%);
     background-attachment: fixed;
     color: var(--text);
     font-family: var(--f-body);
@@ -76,7 +76,7 @@
   .hud { position: relative; display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; margin-top: 26px; }
   .chip {
     display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px;
-    border: 1px solid var(--line); background: rgba(10, 14, 31, .7); backdrop-filter: blur(8px);
+    border: 1px solid var(--line); background: rgba(20, 27, 59, .7); backdrop-filter: blur(8px);
     font-family: var(--f-mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
     clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
   }
@@ -86,7 +86,7 @@
   @keyframes blink { 50% { opacity: .35; } }
   .stats { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; }
   .stat {
-    padding: 8px 18px; border: 1px solid var(--line); background: rgba(10, 14, 31, .7); backdrop-filter: blur(8px);
+    padding: 8px 18px; border: 1px solid var(--line); background: rgba(20, 27, 59, .7); backdrop-filter: blur(8px);
     clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
     min-width: 0;
   }
@@ -114,7 +114,7 @@
     --cut: 20px;
     display: block; position: relative; padding: 16px 18px 14px;
     background:
-      radial-gradient(120% 70% at 50% 18%, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%),
+      radial-gradient(120% 70% at 50% 18%, color-mix(in srgb, var(--c) 28%, transparent), transparent 72%),
       linear-gradient(180deg, var(--panel-2), var(--panel));
     clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
   }
@@ -163,7 +163,7 @@
   .board { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
   .row {
     display: grid; grid-template-columns: 2.4rem minmax(3.5rem, 7rem) 1fr 3.4rem; align-items: center; gap: 12px;
-    padding: 10px 16px; border: 1px solid var(--line); background: rgba(10, 14, 31, .72); backdrop-filter: blur(8px);
+    padding: 10px 16px; border: 1px solid var(--line); background: rgba(20, 27, 59, .72); backdrop-filter: blur(8px);
     clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
     transition: border-color .3s;
   }
@@ -187,7 +187,7 @@
   .adm-form[hidden] { display: none; }
   .adm-form input {
     font: inherit; font-family: var(--f-mono); letter-spacing: .3em; width: 11rem; max-width: 100%; padding: 10px 14px;
-    color: var(--text); background: rgba(10, 14, 31, .8); border: 1px solid var(--line);
+    color: var(--text); background: rgba(20, 27, 59, .8); border: 1px solid var(--line);
   }
   .adm-form .btn { padding: 10px 22px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -200,7 +200,7 @@
   .dock[hidden] { display: none; }
   .dock-in {
     pointer-events: auto; width: min(720px, 100%); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 18px;
-    background: rgba(8, 11, 26, .88); backdrop-filter: blur(14px); border: 1px solid color-mix(in srgb, var(--c, var(--plasma)) 60%, transparent);
+    background: rgba(16, 22, 50, .88); backdrop-filter: blur(14px); border: 1px solid color-mix(in srgb, var(--c, var(--plasma)) 60%, transparent);
     clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
     animation: rise .35s cubic-bezier(.2, .8, .2, 1);
   }
@@ -219,7 +219,7 @@
   .toast {
     position: fixed; left: 50%; z-index: 30; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); max-width: calc(100% - 32px);
     transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s;
-    padding: 12px 22px; background: rgba(8, 11, 26, .94); border: 1px solid var(--ion); color: var(--text); text-align: center;
+    padding: 12px 22px; background: rgba(16, 22, 50, .94); border: 1px solid var(--ion); color: var(--text); text-align: center;
     box-shadow: 0 0 28px rgba(125, 255, 155, .25);
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -309,7 +309,7 @@
   const state = { mode: 'connecting', votes: {}, myId: null, my: null, pending: null, canVote: true, busy: false, admin: false, canAdmin: false };
   try { state.admin = sessionStorage.getItem('adm') === '1'; } catch (e) {}
   // SHA-256 of the admin code. Results are really hidden by the database rules (only editors read every vote); this gate only reveals them on screen.
-  const ADMIN_HASH = '308180d51f78eb8adb386273af1eb2af72a1fa17d7e80696a690c554c0212645';
+  const ADMIN_HASH = 'a54713b0579ff16ae0d5ca959ee2c6b9ddb75fbeec1dee39220104be0e83288c';
   let db = null;
 
   /* ---------- planets ---------- */
@@ -602,7 +602,7 @@
     for (const s of stars) {
       const y = (((s.y - sy * (.05 + s.l * .22) - t * .004 * s.l) % H) + H) % H;
       const a = .35 + .65 * (.5 + .5 * Math.sin(s.tw + t * .001 * s.sp));
-      cx.globalAlpha = reduce ? .7 : a * (.5 + s.l * .5);
+      cx.globalAlpha = reduce ? .85 : Math.min(1, a * (.65 + s.l * .5));
       cx.fillStyle = s.c;
       cx.beginPath(); cx.arc(s.x, y, s.r, 0, 6.283); cx.fill();
     }
